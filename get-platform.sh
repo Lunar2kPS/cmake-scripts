@@ -17,7 +17,7 @@ done
 
 # WARNING: The case-insensitive modifier (?i)...(?-i) did NOT work for me
 # on MINGW (Windows), so I'm avoiding it in the regex patterns! (using lowercase instead)
-windowsNamePattern="(mingw)|(msys)"
+windowsNamePattern="(mingw|msys|cygwin)"
 macOSNamePattern="darwin"
 linuxNamePattern="linux"
 

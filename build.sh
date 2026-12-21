@@ -21,7 +21,7 @@ argCount=$#
 args=("$@")
 
 thisScriptFolder="$(dirname "${BASH_SOURCE[0]}")"
-source "$thisScriptFolder/get-main-cmake.sh"
+source "$thisScriptFolder/get-main-cmake.sh" # NOTE: This includes a call to get-platform.sh --silent.
 source "$thisScriptFolder/path-utility.sh"
 source "$thisScriptFolder/run-in-vs-cmd.sh"
 
