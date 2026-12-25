@@ -8,12 +8,13 @@
 
 # COMMAND LINE USAGE:
 # ./build.sh --config [CONFIG] --profile [PROFILE_NAME]
-#   CONFIG must be either Debug or Release.
+#   CONFIG must be Debug, Release, or RelWithDebInfo.
 #   Based on your platform, it will automatically figure out the CMake preset name to use (such as "windows-x64-release" from --config Release if you're on Windows, for example)
 
 # EXAMPLES:
-#       ./cmake-scripts/build.sh --config Release      -> windows-x64-release
-#       ./cmake-scripts/build.sh --config Debug        -> linux-x64-debug
+#       ./cmake-scripts/build.sh --config Release         -> windows-x64-release
+#       ./cmake-scripts/build.sh --config RelWithDebInfo  -> windows-x64-relwithdebinfo
+#       ./cmake-scripts/build.sh --config Debug           -> linux-x64-debug
 
 argCount=$#
 args=("$@")
@@ -48,7 +49,7 @@ while (( i < argCount )); do
             i=$((i + 1))
             buildProfile="${args[$i]}"
         ;;
-        "Debug"|"Release")
+        "Debug"|"Release"|"RelWithDebInfo")
             printf "Bare config arguments are no longer supported. Use --config %s instead.\n" "$currentArg" >&2
             exit 1
         ;;

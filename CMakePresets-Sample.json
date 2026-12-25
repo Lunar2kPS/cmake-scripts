@@ -61,6 +61,14 @@
             }
         },
         {
+            "name": "windows-x64-relwithdebinfo",
+            "displayName": "Windows x64 RelWithDebInfo",
+            "inherits": "windows-x64-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
             "name": "macos-x64-debug",
             "displayName": "MacOS x64 Debug",
             "inherits": "unix-base",
@@ -81,6 +89,14 @@
             }
         },
         {
+            "name": "macos-x64-relwithdebinfo",
+            "displayName": "MacOS x64 RelWithDebInfo",
+            "inherits": "macos-x64-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
             "name": "linux-x64-debug",
             "displayName": "Linux x64 Debug",
             "inherits": "unix-base",
@@ -98,6 +114,14 @@
             "inherits": "linux-x64-debug",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "linux-x64-relwithdebinfo",
+            "displayName": "Linux x64 RelWithDebInfo",
+            "inherits": "linux-x64-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
             }
         }
     ]

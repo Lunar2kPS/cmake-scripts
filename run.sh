@@ -34,7 +34,7 @@ while (( i < argCount )); do
             i=$((i + 1))
             buildProfile="${args[$i]}"
         ;;
-        "Debug"|"Release")
+        "Debug"|"Release"|"RelWithDebInfo")
             printf "Bare config arguments are no longer supported. Use --config %s instead.\n" "$currentArg" >&2
             exit 1
         ;;
