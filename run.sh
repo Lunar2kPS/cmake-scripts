@@ -13,19 +13,35 @@ config="Debug"
 buildProfile=""
 defaultBuildProfile="game"
 
-if [ $argCount -eq 1 ]; then
-    config="${args[0]}"
-elif [ $argCount -ge 2 ]; then
-    for ((i = 0; $i < $argCount; i = i + 2)); do
-        currentArg="${args[$i]}"
-        nextArg="${args[(($i + 1))]}"
+i=0
+while (( i < argCount )); do
+    currentArg="${args[$i]}"
 
-        case "$currentArg" in
-            "--profile")        buildProfile="$nextArg";;
-            "--config")         config="$nextArg";;
-        esac
-    done
-fi
+    case "$currentArg" in
+        "--config")
+            if (( i + 1 >= argCount )); then
+                printf "Missing value for --config.\n" >&2
+                exit 1
+            fi
+            i=$((i + 1))
+            config="${args[$i]}"
+        ;;
+        "--profile")
+            if (( i + 1 >= argCount )); then
+                printf "Missing value for --profile.\n" >&2
+                exit 1
+            fi
+            i=$((i + 1))
+            buildProfile="${args[$i]}"
+        ;;
+        "Debug"|"Release")
+            printf "Bare config arguments are no longer supported. Use --config %s instead.\n" "$currentArg" >&2
+            exit 1
+        ;;
+    esac
+
+    i=$((i + 1))
+done
 
 lowercaseOSName="$(echo "$simpleOSName" | tr '[:upper:]' '[:lower:]')"
 systemBitness="x64"

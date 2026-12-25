@@ -7,15 +7,13 @@
 # To see the available values, see the "name" values of the configurationPresets array in CMakePresets.json
 
 # COMMAND LINE USAGE:
-# ./build.sh [CONFIG]
+# ./build.sh --config [CONFIG] --profile [PROFILE_NAME]
 #   CONFIG must be either Debug or Release.
-#   Based on your platform, it will automatically figure out the CMake preset name to use (such as "windows-x64-release" from Release if you're on Windows, for example)
-# OR
-# ./build.sh --profile [PROFILE_NAME] --config [CONFIG]
+#   Based on your platform, it will automatically figure out the CMake preset name to use (such as "windows-x64-release" from --config Release if you're on Windows, for example)
 
 # EXAMPLES:
-#       ./cmake-scripts/build.sh Release      -> windows-x64-release
-#       ./cmake-scripts/build.sh Debug        -> linux-x64-debug
+#       ./cmake-scripts/build.sh --config Release      -> windows-x64-release
+#       ./cmake-scripts/build.sh --config Debug        -> linux-x64-debug
 
 argCount=$#
 args=("$@")
@@ -29,19 +27,35 @@ source "$thisScriptFolder/run-in-vs-cmd.sh"
 config="Debug"
 buildProfile=""
 
-if [ $argCount -eq 1 ]; then
-    config="${args[0]}"
-elif [ $argCount -ge 2 ]; then
-    for ((i = 0; $i < $argCount; i = i + 2)); do
-        currentArg="${args[$i]}"
-        nextArg="${args[(($i + 1))]}"
+i=0
+while (( i < argCount )); do
+    currentArg="${args[$i]}"
 
-        case "$currentArg" in
-            "--config")         config="$nextArg";;
-            "--profile")        buildProfile="$nextArg";;
-        esac
-    done
-fi
+    case "$currentArg" in
+        "--config")
+            if (( i + 1 >= argCount )); then
+                printf "Missing value for --config.\n" >&2
+                exit 1
+            fi
+            i=$((i + 1))
+            config="${args[$i]}"
+        ;;
+        "--profile")
+            if (( i + 1 >= argCount )); then
+                printf "Missing value for --profile.\n" >&2
+                exit 1
+            fi
+            i=$((i + 1))
+            buildProfile="${args[$i]}"
+        ;;
+        "Debug"|"Release")
+            printf "Bare config arguments are no longer supported. Use --config %s instead.\n" "$currentArg" >&2
+            exit 1
+        ;;
+    esac
+
+    i=$((i + 1))
+done
 
 lowercaseOSName="$(echo "$simpleOSName" | tr '[:upper:]' '[:lower:]')"
 systemBitness="x64"
